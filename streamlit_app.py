@@ -247,7 +247,9 @@ def page_css(T, name):
   {{color:{T['ink']}!important;font-family:{T['bf']}!important}}
 [data-testid="stAlertContainer"]{{background:{T['bad']}26!important;border:1px solid {T['bad']}aa;border-radius:12px}}
 [data-testid="stAlertContainer"] p,[data-testid="stAlertContainer"] div{{color:{T['ink']}!important;font-weight:600}}
-[data-baseweb="textarea"],[data-baseweb="input"],[data-baseweb="base-input"]{{background:{'rgba(255,250,235,.75)' if paper else T['card2']}!important;border-color:{T['accent']}77!important}}
+[data-baseweb="textarea"],[data-baseweb="input"],[data-baseweb="base-input"]{{background:{'#fff8e8' if paper else T['card2']}!important;border-color:{T['accent']}77!important}}
+.stTextArea [data-baseweb],.stTextArea [data-baseweb] *,.stTextInput [data-baseweb],.stTextInput [data-baseweb] *,[data-baseweb="select"],[data-baseweb="select"] *
+  {{background-color:{'#fff8e8' if paper else T['card2']}!important;color:{T['ink']}!important;fill:{T['ink']}!important}}
 textarea::placeholder,input::placeholder{{color:{T['muted']}!important;opacity:.8}}
 [data-testid="stFileUploaderDropzone"] button{{background:{T['accent']}!important;border:0!important}}
 [data-testid="stFileUploaderDropzone"] button *{{color:#111!important}}
@@ -255,7 +257,7 @@ h1.pg{{font-family:{T['hf']};text-align:center;font-size:58px;margin:0;color:{T[
   text-shadow:0 0 22px {T['glow']}aa;animation:breathe 4s ease-in-out infinite;letter-spacing:2px}}
 @keyframes breathe{{50%{{text-shadow:0 0 40px {T['glow']}}}}}
 p.tag{{text-align:center;color:{T['muted']}!important;margin-top:4px;font-size:17px}}
-textarea,input,[data-baseweb="select"]>div{{background:{'rgba(255,250,235,.75)' if paper else T['card2']}!important;color:{T['ink']}!important;
+textarea,input,[data-baseweb="select"]>div{{background:{'#fff8e8' if paper else T['card2']}!important;color:{T['ink']}!important;
   border-color:{T['accent']}77!important;font-family:{T['bf']}!important}}
 .stButton>button,[data-testid="stFormSubmitButton"]>button{{width:100%;border:0!important;border-radius:12px;padding:12px;
   font:700 18px {T['hf']}!important;color:#111!important;background:linear-gradient(90deg,{T['accent']},{T['glow']})!important;
@@ -264,7 +266,7 @@ textarea,input,[data-baseweb="select"]>div{{background:{'rgba(255,250,235,.75)' 
 .stButton>button:hover{{transform:translateY(-2px)}}
 [data-baseweb="tab"] p{{font-family:{T['hf']}!important;font-size:17px}}
 [data-baseweb="tab-highlight"]{{background:{T['accent']}!important}}
-[data-testid="stFileUploaderDropzone"]{{background:{T['card2'] if not paper else 'rgba(255,250,235,.6)'}!important;border:2px dashed {T['accent']}88}}
+[data-testid="stFileUploaderDropzone"]{{background:{T['card2'] if not paper else '#fff8e8'}!important;border:2px dashed {T['accent']}88}}
 footer, #MainMenu{{visibility:hidden}}
 .pgfoot{{text-align:center;font-size:13px;color:{T['muted']}!important;margin-top:18px}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
@@ -387,7 +389,7 @@ with video_tab:
                 s = scores([x['text'] for x in w] if from_gemini else to_english([x['text'] for x in w], vlang))
             thr = load_model()['cfg']['threshold']; dur = max(x['end'] for x in w)
             bad = [(x, p) for x, p in zip(w, s) if p >= thr]
-            title = f'{T["yes"]}: {len(bad)} part{"s" if len(bad) != 1 else ""}' if bad else T['no']
+            title = f'{T["yes"].rstrip("!.")}: {len(bad)} part{"s" if len(bad) != 1 else ""}' if bad else T['no']
             body = (f'<h2 class="{"bad" if bad else "good"}" data-type="{html.escape(title)}"></h2>'
                     f'<div class="note">{len(w)} caption parts checked across {stamp(dur)}. Red marks show possible spoilers.'
                     f'{" Captions were written by Gemini, so times are approximate." if from_gemini else ""}</div><div class="tl">')
